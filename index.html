@@ -12,34 +12,56 @@
 <meta property="og:image" content="https://t0mat0ojam.github.io/img/portrait.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=STIX+Two+Text:ital,wght@0,400;1,400&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+<!-- Web fonts. To use a Google Font, add it to this link
+     (e.g. ...css2?family=Inter:wght@400;700&family=STIX+Two+Text...) and put its name in the FONTS block below. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;1,400&amp;display=swap">
 <style>
-/* Wide notebook: masthead with the annealing field, a typed mission line, then sections with the heading in a left rail. */
+/* ================================================================
+   FONTS — edit these to change the type on the whole page.
+   List font names in quotes, separated by commas; the browser uses
+   the first one it has. Leave off "serif"/"sans-serif" at the end:
+   the Japanese font and a fallback are added automatically.
+   ================================================================ */
 :root {
-  --bg: #fbfbf9;
-  --fg: #15181d;
-  --muted: #5d636d;
-  --faint: #b3b8c0;
-  --line: #e2e3df;
-  --accent: #2456d8;
-  --chip: #e8eefc;
-  --font-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
-  --font-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-heading: "Times New Roman", Times;          /* name, big headline, section titles, project titles, email */
+  --font-body:    "Times New Roman", Times;          /* everything else */
+  --font-jp:      "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP";   /* Japanese text (早川 智晴, 東京) */
+  --font-math:    "STIX Two Text", "Times New Roman", Times;                     /* the equation next to the circle */
+  --font-fallback: serif;                            /* change to sans-serif if you switch to a sans font */
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0f1114; --fg: #eceeea; --muted: #9ba2ac; --faint: #4a5059; --line: #262a30; --accent: #7ea2ff; --chip: #1b2440; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #0f1114; --fg: #eceeea; --muted: #9ba2ac; --faint: #4a5059; --line: #262a30; --accent: #7ea2ff; --chip: #1b2440; color-scheme: dark; }
+/* ================================================================ */
 
-.page { --font-display: "Geist", "Zen Kaku Gothic New", system-ui, sans-serif; --font-body: "Geist", "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif; }
-.page.f-din { --font-display: "Barlow", "Zen Kaku Gothic New", system-ui, sans-serif; --font-body: "Barlow", "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif; }
+/* Wide notebook: masthead with the annealing field, a typed mission line, then sections with the heading in a left rail.
+   Colour follows plain browser-default HTML: white page, black text, classic blue/purple links. */
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #000000;
+  --faint: #808080;
+  --line: #c8c8c8;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --active: #ee0000;
+  --accent: #0000ee;
+  --chip: #0000ee;
+  --chip-text: #ffffff;
+  color-scheme: light;
+}
+
+.page {
+  --font-display: var(--font-heading), var(--font-jp), var(--font-fallback);
+  --font-body-full: var(--font-body), var(--font-jp), var(--font-fallback);
+  --font-jp-full: var(--font-jp), var(--font-fallback);
+  --font-math-full: var(--font-math), var(--font-fallback);
+}
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-size: 17px; line-height: 1.65; }
-.page { font-family: var(--font-body); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-size: 17px; line-height: 1.55; }
+.page { font-family: var(--font-body-full); }
 .wrap { max-width: 1240px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+a { color: var(--link); text-decoration: underline; }
+a:visited { color: var(--visited); }
+a:active { color: var(--active); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 img { max-width: 100%; display: block; }
 p { margin: 0; }
@@ -53,24 +75,24 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
 .anneal:focus-visible { outline-offset: 4px; border-radius: 50%; }
 .anneal canvas { width: 136px; height: 136px; display: block; border-radius: 50%; }
 .who { min-width: 0; }
-.name { font-family: var(--font-display); font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; }
+.name { font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.3rem); line-height: 1.05; font-weight: 700; }
 .f-din .name { font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
-.jp { margin-top: 6px; color: var(--muted); font-family: var(--font-jp); font-size: 0.95rem; letter-spacing: 0.08em; }
+.jp { margin-top: 6px; color: var(--muted); font-family: var(--font-jp-full); font-size: 0.95rem; letter-spacing: 0.08em; }
 .links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.95rem; }
 .f-din .links { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; font-weight: 500; }
 .eq { margin: 0; align-self: center; }
-.formula { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; font-family: var(--font-math); font-size: 1.08rem; }
+.formula { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; font-family: var(--font-math-full); font-size: 1.08rem; }
 .formula i { font-style: italic; }
 .rad { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
 .temp { color: var(--accent); font-variant-numeric: tabular-nums; }
-.temp output { font-family: var(--font-math); }
+.temp output { font-family: var(--font-math-full); }
 .eq figcaption { margin-top: 6px; font-size: 0.82rem; line-height: 1.55; color: var(--muted); }
 @media (max-width: 960px) { .mast { grid-template-columns: auto minmax(0, 1fr); } .eq { grid-column: 1 / -1; max-width: 560px; } }
 @media (max-width: 520px) { .mast { grid-template-columns: 1fr; } .anneal, .anneal canvas { width: 120px; height: 120px; } }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; padding-block: 72px 80px; align-items: start; }
-.headline { font-weight: 300; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 11em; }
+.headline { font-weight: 700; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1.04; max-width: 11em; }
 .f-din .headline { font-weight: 700; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.96; font-size: clamp(2.5rem, 5.8vw, 5rem); }
 .statement { padding-top: 10px; max-width: 34em; }
 .thesis { font-size: 1.2rem; line-height: 1.6; text-wrap: pretty; }
@@ -79,7 +101,7 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
 
 /* Typing headings: the full text keeps the space, the typed copy sits on top. */
 [data-type] { position: relative; }
-[data-type] .caret { color: var(--faint); font-weight: 300; margin-left: 0.04em; }
+[data-type] .caret { color: var(--accent); margin-left: 0.04em; }
 [data-type].typing > .tx, [data-type].typing > .caret { visibility: hidden; }
 [data-type] .live { position: absolute; inset: 0; pointer-events: none; }
 [data-type] .live .caret { animation: blink 1s steps(1) infinite; }
@@ -92,7 +114,7 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
 /* Sections: heading in a left rail, content on the right. */
 .sec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px 48px; padding-block: 56px; border-top: 1px solid var(--line); }
 .sec-head { position: sticky; top: max(24px, env(safe-area-inset-top, 0px)); align-self: start; }
-.sec h2 { font-weight: 400; font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; letter-spacing: -0.025em; }
+.sec h2 { font-weight: 700; font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
 .f-din .sec h2 { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
 .sec-body { min-width: 0; }
 @media (max-width: 860px) { .sec { grid-template-columns: 1fr; padding-block: 44px; } .sec-head { position: static; } }
@@ -101,13 +123,13 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
 .entries.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .entries.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .entries > li { padding-block: 18px 22px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.entries h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.entries h3 { font-size: 1.17rem; font-weight: 700; line-height: 1.3; }
 .f-din .entries h3 { font-weight: 600; letter-spacing: 0; }
 .entry-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .entries p { max-width: 62ch; }
 .meta { color: var(--muted); font-size: 0.92rem; }
 .where { margin-top: -2px; }
-.status { font-size: 0.78rem; font-weight: 600; padding: 1px 10px; border-radius: 999px; background: var(--chip); color: var(--accent); white-space: nowrap; }
+.status { font-size: 0.82rem; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-text); white-space: nowrap; }
 .status.next { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 @media (max-width: 1080px) { .entries.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .entries.cols-2, .entries.cols-3 { grid-template-columns: 1fr; } }
@@ -142,8 +164,8 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); }
 .intro { font-weight: 500; }
 .open { margin-top: 8px; display: grid; gap: 4px; }
 .open li { padding-left: 20px; position: relative; }
-.open li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.email { margin-top: 18px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; user-select: all; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.open li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); }
+.email { margin-top: 18px; font-family: var(--font-display); font-size: 1.35rem; user-select: all; overflow-wrap: anywhere; }
 @media (max-width: 520px) { .contact { grid-template-columns: 1fr; } .contact img { width: 104px; height: 104px; } }
 
 footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 4px 24px; }
@@ -153,7 +175,7 @@ footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);
 </head>
 <body>
 <div class="wrap">
-<div class="page f-grotesk" id="page"><header class="mast"><button class="anneal" id="anneal" type="button" aria-label="Reheat the particles"><canvas id="field" width="168" height="168"></canvas></button><div class="who"><p class="name">Tomoharu Hayakawa</p><p class="jp"><span lang="ja">早川 智晴</span><span aria-hidden="true">　</span><span>東京</span></p><ul class="links"><li><a href="#contact">Email</a></li><li><a href="https://github.com/t0mat0ojam" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/tomoharu-hayakawa-880116379/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div><figure class="eq"><p class="formula"><span class="math"><i>x</i> ← <i>x</i> − <i>η</i>∇<i>E</i>(<i>x</i>) + √<span class="rad">2<i>ηT</i></span> <i>ξ</i></span><span class="temp"><i>T</i> = <output id="temp">1.00</output></span></p><figcaption>Each dot follows gradient descent plus thermal noise, which is Langevin dynamics. As the temperature cools, most settle into the deepest valley. This is simulated annealing. Tap the circle to reheat.</figcaption></figure></header><div class="hero"><h1 class="headline" data-type><span class="tx">Building safe, affordable AI for the physical world</span><span class="caret" aria-hidden="true">_</span></h1><div class="statement"><p class="thesis">Researching compression methods for biosignal decoders and building low-cost embedded systems. I want assistive and rehab devices to reach people recovering from strokes and other neurological injuries. Also building Akashi, a hardware based cybersecurity and accountability layer for physical AI.</p><p class="sub">Student Researcher @ National Institute of Informatics and the University of Tokyo&#39;s Matsuo–Iwasawa Lab.</p></div></div><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">What I&#39;m building</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><ul class="entries cols-3"><li><div class="entry-head"><h3>Akashi</h3><span class="status">Building</span></div><p>Building hardware based cybersecurity for physical AI.</p><p class="meta">Founder.</p></li><li><div class="entry-head"><h3>Low-cost EMG controller</h3><span class="status">Prototyping</span></div><p>Reads muscle signals from surface electrodes and turns them into commands for assistive devices such as exoskeletons. Designed utilizing low-cost materials.</p><p class="meta">Currently applying for funding</p></li><li><div class="entry-head"><h3>Novel compression method for CNN based Biosignal Decoders</h3><span class="status">Under review</span></div><p>Combines structured pruning with label-free batch-norm recalibration.</p><p class="meta">With Assoc. Prof. Mahito Sugiyama, National Institute of Informatics. Funded by JST&#39;s STELLA program.</p></li></ul></div></section><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Research and talks</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><div class="gallery"><figure class="tile wide"><img src="img/stage.jpg" alt="Tomoharu and four other IHRP researchers on stage at the Sustainable Brands International Conference 2026 Tokyo-Marunouchi" loading="lazy"><figcaption>Invited speaker, presenting research at the Sustainable Brands International Conference 2026 Tokyo-Marunouchi</figcaption></figure><figure class="tile"><img src="img/poster.jpg" alt="Tomoharu standing beside his poster on error propagation in markerless motion capture" loading="lazy"><figcaption>Poster on error propagation in markerless motion capture, Tsukuba Science Edge 2026</figcaption></figure><figure class="tile"><img src="img/chiba.jpg" alt="Tomoharu standing beside his poster on a compression pipeline for calibration-free EEG decoders" loading="lazy"><figcaption>Presenting the prunecal poster at the 20th High School Science Research Conference, Chiba University</figcaption></figure><figure class="tile"><img src="img/ibis.jpg" alt="Tomoharu and Assoc. Prof. Mahito Sugiyama in front of their IBIS2026 poster" loading="lazy"><figcaption>With Assoc. Prof. Mahito Sugiyama at IBIS2026</figcaption></figure><figure class="tile doc"><a class="tile-link" href="files/prunecal-poster.pdf" target="_blank" rel="noopener"><img src="img/prunecal-poster.jpg" alt="The IBIS2026 poster: developing a calibration-free EEG decoder that runs on a microcontroller" loading="lazy"></a><figcaption>Read the IBIS2026 poster (PDF, Japanese)</figcaption></figure></div><ul class="entries cols-3"><li><h3>Error propagation in AI pose estimation</h3><p class="meta where">IHRP</p><p>Monte Carlo study of how measurement error in markerless motion capture changes injury-risk calls. Presented at two international conferences, one as an invited speaker, and one national.</p></li><li><h3>GraphRAG for sports-injury prevention</h3><p class="meta where">University of Tokyo Matsuo–Iwasawa Lab</p><p>Comparing a Neo4j knowledge graph against plain RAG and LLM-only answers.</p></li><li><h3>Suri no Tsubasa Summer Seminar</h3><p class="meta where">Founded by Fields Medalist Heisuke Hironaka</p><p>One of about 40 students selected nationwide for a rigorous math camp started by the Fields Medalist Professor Hironaka Heisuke; did a presentation on AI&#39;s role in scientific discovery.</p></li></ul></div></section><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Other Projects</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><ul class="entries cols-2"><li><h3>AI workflow tools</h3><p class="meta where">Bak Corp, research and software intern</p><p>Software for enterprise clients&#39; workflows, and tooling for building energy functions for quantum-annealing optimization.</p></li><li><h3>eNavi</h3><p class="meta where">Founder</p><p>Building an organization that provides free, no-experience-needed electronics events and hackathons for junior-high and high-school students across Japan, with support from companies and institutions.</p></li></ul></div></section><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Recognition</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><ul class="awards" id="awards"><li><b>Bronze Medal</b><span class="aw-text"><span class="event">Asia-Pacific Olympiad in Artificial Intelligence 2026</span><span class="detail">Japan national team, 129 students from 18 nations</span></span></li><li><b>Gold Medal</b><span class="aw-text"><span class="event">Japan Olympiad in Artificial Intelligence</span><span class="detail">national selection for IOAI</span></span></li><li><b>3rd Place</b><span class="aw-text"><span class="event">STEM Racing Japan National Finals</span><span class="detail">Professional Class</span></span></li><li><b>3rd Place</b><span class="aw-text"><span class="event">GLOBAL TECH Japan National Finals</span><span class="detail">MIT Beaver Works</span></span></li><li><b>2nd Place</b><span class="aw-text"><span class="event">IYNA × Alzheimer&#39;s Association Ideathon</span><span class="detail">international, high-school division</span></span></li><li><b>Excellence Award</b><span class="aw-text"><span class="event">20th High School Science Research Conference</span><span class="detail">Chiba University</span></span></li><li hidden><b>Finalist</b><span class="aw-text"><span class="event">All Japan AI Hackathon</span><span class="detail">youngest team to become finalist</span></span></li><li hidden><b>Poster</b><span class="aw-text"><span class="event">IBIS2026 Information-Based Induction Sciences Workshop</span></span></li><li hidden><b>Special Award</b><span class="aw-text"><span class="event">Global Enterprise Challenge</span><span class="detail">Japan round</span></span></li><li hidden><b>Conrad Innovator</b><span class="aw-text"><span class="event">Conrad Challenge</span></span></li><li hidden><b>Honorable Mention</b><span class="aw-text"><span class="event">U-21 Research Conference, IEEJ</span></span></li><li hidden><b>Semifinalist</b><span class="aw-text"><span class="event">Mynavi Career Koshien</span><span class="detail">72 of 3,151 entries, Top 2%</span></span></li><li hidden><b>Honorable Mention</b><span class="aw-text"><span class="event">Japanese Olympiad in Informatics</span><span class="detail">qualifying round</span></span></li><li hidden><b>2nd Place</b><span class="aw-text"><span class="event">FedEx/JA International Trade Challenge Japan</span><span class="detail">represented Japan at the Asia-Pacific Finals</span></span></li><li hidden><b>33rd Place</b><span class="aw-text"><span class="event">World Scholar&#39;s Cup Tournament of Champions, Yale University</span></span></li><li hidden><b>13th Best Speaker</b><span class="aw-text"><span class="event">Japan Junior High Parliamentary Debate Tournament</span></span></li></ul><button class="more" id="moreBtn" type="button" aria-expanded="false" data-shown="6">Show all 16</button></div></section><section class="sec" id="contact"><div class="sec-head"><h2 data-type><span class="tx">Work with me</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><div class="contact"><img src="img/portrait.jpg" alt="Portrait of Tomoharu Hayakawa" loading="lazy"><div class="contact-text"><p class="intro">I&#39;m looking for:</p><ul class="open"><li><span>Rehab clinics and research labs that want to test low-cost decoders</span></li><li><span>Teams building exoskeletons and assistive devices</span></li><li><span>Teams and labs building robots and physical AI</span></li><li><span>Grants and early funding</span></li></ul><p class="email">tomohayakawa25@gmail.com</p></div></div></div></section><footer><span class="foot"><span>Tokyo, Japan</span></span><span class="foot"><span>Updated November 2026</span></span></footer></div>
+<div class="page f-grotesk" id="page"><header class="mast"><button class="anneal" id="anneal" type="button" aria-label="Reheat the particles"><canvas id="field" width="168" height="168"></canvas></button><div class="who"><p class="name">Tomoharu Hayakawa</p><p class="jp"><span lang="ja">早川 智晴</span><span aria-hidden="true">　</span><span>東京</span></p><ul class="links"><li><a href="#contact">Email</a></li><li><a href="https://github.com/t0mat0ojam" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/tomoharu-hayakawa-880116379/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div><figure class="eq"><p class="formula"><span class="math"><i>x</i> ← <i>x</i> − <i>η</i>∇<i>E</i>(<i>x</i>) + √<span class="rad">2<i>ηT</i></span> <i>ξ</i></span><span class="temp"><i>T</i> = <output id="temp">1.00</output></span></p><figcaption>Langevin dynamics. Tap the circle to reheat.</figcaption></figure></header><div class="hero"><h1 class="headline" data-type><span class="tx">Building efficient intelligence for the physical world</span><span class="caret" aria-hidden="true">_</span></h1><div class="statement"><p class="thesis">Hi! I&#39;m Tomo. I&#39;m currently working in the area of low-cost embedded systems and efficient machine learning methods. I also want to prevent the world from a robot apocalypse. Just a high schooler working on cool shit.</p><p class="sub">Student Researcher @ National Institute of Informatics</p></div></div><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Recent projects</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><ul class="entries cols-3"><li><div class="entry-head"><h3>Akashi</h3><span class="status">Building</span></div><p>Hardware based cybersecurity for physical AI. Saving the world from a robot apocalypse.</p><p class="meta">Founder; Raising funding</p></li><li><div class="entry-head"><h3>Low-cost EMG controller</h3><span class="status">Prototyping</span></div><p>Reads muscle signals from surface electrodes and turns them into commands for assistive devices such as exoskeletons. Designed utilizing low-cost materials.</p><p class="meta">Side project :)</p></li><li><div class="entry-head"><h3>prunecal, a compression method for CNN based Biosignal Decoders</h3><span class="status">Under review</span></div><p>A novel method that combines structured pruning with label-free batch-norm recalibration.</p><p class="meta">Under Assoc. Prof. Mahito Sugiyama, National Institute of Informatics. Funded by Japan Science and Technology Agency. Under review.</p></li></ul></div></section><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Research and talks</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><div class="gallery"><figure class="tile wide"><img src="img/stage.jpg" alt="Tomoharu and four other IHRP researchers on stage at the Sustainable Brands International Conference 2026 Tokyo-Marunouchi" loading="lazy"><figcaption>My first talk! Invited speaker, presenting research at the Sustainable Brands International Conference 2026 Tokyo-Marunouchi</figcaption></figure><figure class="tile"><img src="img/poster.jpg" alt="Tomoharu standing beside his poster on error propagation in markerless motion capture" loading="lazy"><figcaption>Poster on error propagation in markerless motion capture, Tsukuba Science Edge 2026</figcaption></figure><figure class="tile"><img src="img/chiba.jpg" alt="Tomoharu standing beside his poster on a compression pipeline for calibration-free EEG decoders" loading="lazy"><figcaption>Presenting on prunecal at the 20th High School Science Research Conference, Chiba University where I earned the excellence award!</figcaption></figure><figure class="tile"><img src="img/ibis.jpg" alt="Tomoharu and Assoc. Prof. Mahito Sugiyama in front of their IBIS2026 poster" loading="lazy"><figcaption>With Assoc. Prof. Mahito Sugiyama at IBIS2026; I was the youngest and first ever high school presenter here :D</figcaption></figure><figure class="tile doc"><a class="tile-link" href="files/prunecal-poster.pdf" target="_blank" rel="noopener"><img src="img/prunecal-poster.jpg" alt="The IBIS2026 poster: developing a calibration-free EEG decoder that runs on a microcontroller" loading="lazy"></a><figcaption>IBIS2026 poster (PDF, Japanese)</figcaption></figure></div><ul class="entries cols-2"><li><h3>Error propagation in AI pose estimation</h3><p>Monte Carlo study of how measurement error in markerless motion capture changes injury-risk calls. Presented at two international conferences, one as an invited speaker, and one national.</p></li><li><h3>Suri no Tsubasa Summer Seminar （数理の翼夏季セミナー）</h3><p>One of about 40 students selected nationwide for an extremely rigorous math camp started by the Fields Medalist Professor Hironaka Heisuke; did a short presentation on AI&#39;s role in scientific discovery.</p></li></ul></div></section><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Other Projects</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><ul class="entries cols-2"><li><h3>AI workflow tools</h3><p class="meta where">Bak Corp, research and software intern</p><p>Software for enterprise clients&#39; workflows, and tooling for building energy functions for quantum-annealing optimization. Other side quests.</p></li><li><h3>eNavi</h3><p class="meta where">Founder</p><p>Building an organization that provides free, no-experience-needed electronics events and hackathons for junior-high and high-school students across Japan, with support from companies and institutions.</p></li></ul></div></section><section class="sec"><div class="sec-head"><h2 data-type><span class="tx">Recognition</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><ul class="awards" id="awards"><li><b>Bronze Medal</b><span class="aw-text"><span class="event">Asia-Pacific Olympiad in Artificial Intelligence 2026</span><span class="detail">Japan National team, 129 students from 18 nations, alternate for IOAI :(</span></span></li><li><b>Gold Medal</b><span class="aw-text"><span class="event">Japan Olympiad in Artificial Intelligence</span><span class="detail">national selection for IOAI</span></span></li><li><b>Selected</b><span class="aw-text"><span class="event">Japan Science &amp; Engineering Challenge (JSEC) 2026</span><span class="detail">around the top 100 projects nationwide</span></span></li><li><b>3rd Place</b><span class="aw-text"><span class="event">STEM Racing Japan National Finals</span><span class="detail">Professional Class</span></span></li><li><b>3rd Place</b><span class="aw-text"><span class="event">GLOBAL TECH Japan National Finals</span><span class="detail">MIT Beaver Works</span></span></li><li><b>2nd Place</b><span class="aw-text"><span class="event">IYNA × Alzheimer&#39;s Association Ideathon</span><span class="detail">international, high-school division</span></span></li><li><b>Excellence Award</b><span class="aw-text"><span class="event">20th High School Science Research Conference</span><span class="detail">Chiba University</span></span></li><li hidden><b>Finalist, 3rd Place</b><span class="aw-text"><span class="event">All Japan AI Hackathon</span><span class="detail">youngest team to become finalist</span></span></li><li hidden><b>Poster</b><span class="aw-text"><span class="event">IBIS2026 Information-Based Induction Sciences Workshop</span></span></li><li hidden><b>Special Award</b><span class="aw-text"><span class="event">Global Enterprise Challenge</span><span class="detail">Japan round</span></span></li><li hidden><b>Conrad Innovator</b><span class="aw-text"><span class="event">Conrad Challenge</span></span></li><li hidden><b>Honorable Mention</b><span class="aw-text"><span class="event">U-21 Research Conference, IEEJ</span></span></li><li hidden><b>Semifinalist</b><span class="aw-text"><span class="event">Mynavi Career Koshien</span><span class="detail">72 of 3,151 entries, Top 2%, Best team ever :o</span></span></li><li hidden><b>Honorable Mention</b><span class="aw-text"><span class="event">Japanese Olympiad in Informatics</span><span class="detail">qualifying round, i&#39;m so bad at algs</span></span></li><li hidden><b>2nd Place</b><span class="aw-text"><span class="event">FedEx/JA International Trade Challenge Japan</span><span class="detail">represented Japan at the Asia-Pacific Finals, thanks Yui</span></span></li><li hidden><b>33rd Place</b><span class="aw-text"><span class="event">World Scholar&#39;s Cup Tournament of Champions, Yale University</span></span></li><li hidden><b>13th Best Speaker</b><span class="aw-text"><span class="event">Japan Junior High Parliamentary Debate Tournament</span></span></li></ul><button class="more" id="moreBtn" type="button" aria-expanded="false" data-shown="7">Show all 17</button></div></section><section class="sec" id="contact"><div class="sec-head"><h2 data-type><span class="tx">Work with me</span><span class="caret" aria-hidden="true">_</span></h2></div><div class="sec-body"><div class="contact"><img src="img/portrait.jpg" alt="Portrait of Tomoharu Hayakawa" loading="lazy"><div class="contact-text"><p class="intro">I&#39;m looking for:</p><ul class="open"><li><span>Ambitious people to work on cool projects</span></li><li><span>Teams and labs building robots and physical AI</span></li><li><span>Grants and early funding</span></li></ul><p class="email">tomohayakawa25@gmail.com</p></div></div></div></section><footer><span class="foot"><span>Tokyo, Japan</span></span><span class="foot"><span>Updated December 2026</span></span></footer></div>
 </div>
 <script>
 /* Annealing field: particles run overdamped Langevin dynamics on a random energy landscape while the temperature cools. */
