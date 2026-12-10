@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing archive · Tomoharu Hayakawa</title>
+<meta name="description" content="Essays and notes by Tomoharu Hayakawa.">
+<style>
+/* ================================================================
+   FONTS — edit these to change the type on the whole page.
+   List font names in quotes, separated by commas; the browser uses
+   the first one it has. Leave off "serif"/"sans-serif" at the end:
+   the Japanese font and a fallback are added automatically.
+   ================================================================ */
+:root {
+  --font-heading: "Times New Roman", Times;          /* name, big headline, section titles, project titles, email */
+  --font-body:    "Times New Roman", Times;          /* everything else */
+  --font-jp:      "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP";   /* Japanese text (早川 智晴, 東京) */
+  --font-math:    "STIX Two Text", "Times New Roman", Times;                     /* the equation next to the circle */
+  --font-fallback: serif;                            /* change to sans-serif if you switch to a sans font */
+}
+/* ================================================================ */
+:root { --bg: #ffffff; --fg: #000000; --line: #c8c8c8; --link: #0000ee; --visited: #551a8b; --active: #ee0000; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body), var(--font-jp), var(--font-fallback); font-size: 18px; line-height: 1.6; }
+a { color: var(--link); text-decoration: underline; }
+a:visited { color: var(--visited); }
+a:active { color: var(--active); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 36px max(24px, env(safe-area-inset-right, 0px)) 80px max(24px, env(safe-area-inset-left, 0px)); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.top .home { font-family: var(--font-heading), var(--font-jp), var(--font-fallback); font-weight: 700; }
+h1 { font-family: var(--font-heading), var(--font-jp), var(--font-fallback); font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 40px 0 0; text-wrap: balance; }
+.date { white-space: nowrap; }
+.byline { margin: 10px 0 32px; font-size: 1rem; }
+.list { list-style: none; margin: 28px 0 0; padding: 0; }
+.list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 1.15rem; }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list .date { font-size: 1rem; }
+article p { margin: 0 0 1.1em; overflow-wrap: break-word; }
+.empty { font-style: italic; }
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="home" href="../">Tomoharu Hayakawa</a></nav>
+<h1>Writing archive</h1>
+<ul class="list">
+<li><a href="whats-gonna-be-important.html">What&#39;s gonna be important</a><span class="date">12/10/2026</span></li>
+</ul>
+</div>
+</body>
+</html>
